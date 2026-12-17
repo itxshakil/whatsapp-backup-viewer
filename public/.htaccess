@@ -1,0 +1,3 @@
+# The host serves .webmanifest as text/plain, and browsers only install an app from another site
+# when its manifest is served as JSON.
+AddType application/manifest+json .webmanifest

@@ -60,8 +60,6 @@ export default defineConfig({
         ]
       },
       includeAssets: ['favicon.png', 'wa-bg.png', 'screenshots/*.png', 'splash/*.png'],
-      // The host serves .webmanifest as text/plain, which browsers refuse when installing from another site.
-      manifestFilename: 'manifest.json',
       manifest: {
         // The id browsers already derive from start_url, so existing installs stay the same app.
         id: '/',
