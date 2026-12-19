@@ -1,3 +1,11 @@
 # The host serves .webmanifest as text/plain, and browsers only install an app from another site
 # when its manifest is served as JSON.
 AddType application/manifest+json .webmanifest
+
+<IfModule mod_headers.c>
+    # Browsers look for a new service worker on every visit; the host's default week-long cache
+    # would hold a deploy back from visitors until the CDN is purged.
+    <FilesMatch "^sw\.js$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
